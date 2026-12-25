@@ -6,7 +6,9 @@ if conf.get('CAIRO_HAS_SYMBOL_LOOKUP', 0) == 1
   cairo_trace_sources += ['lookup-symbol.c']
 endif
 
-shared_lib_ext = libcairo.full_path().split('.')[-1]
+# What a library is opened by at run time (not the end of its file's name,
+# which on Linux is a version's: libcairo.so.2.11804.4).
+shared_lib_ext = host_machine.system() == 'darwin' ? 'dylib' : 'so'
 
 libcairotrace = library('cairo-trace', cairo_trace_sources,
   include_directories: [incbase, incsrc],
